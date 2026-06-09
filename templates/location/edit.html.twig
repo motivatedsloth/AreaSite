@@ -1,0 +1,20 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Edit A Location{% endblock %}
+
+{% block body %}
+
+<div class="location-search">
+    {{ form_start(form) }}
+    {{ form_row(form.name) }}
+    <p>{{ location.address }}</p>
+    {{ form_row(form.notes) }}
+    <p>Notes about the specific location, not the meeting!</p>
+    {{ form_row(form.types, {'required': false, 'label': 'Is Accessibile'}) }}
+    {{ form_row(form.locality) }}
+    <p>Note: Locality should only be checked for locations that are not a specific address but a neighborhood, town, or village. These types of locations are used for online only, phone only, or traveling meetings.</p>
+    <button>Save</button>
+    {{ form_end(form) }}
+    <a href="{{ path('app_location_view', {'id': location.id})}}">Cancel</a>
+</div>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Area 75 Meetings{% endblock %}
+
+{% block body %}
+<div>
+    <div class="box">
+        <h1>Find a meeting</h1>
+        <div id="meeting_controls">
+            {{ form_start(search) }}
+            {{ form_row(search.search) }}
+            {{ form_end(search) }}
+        </div>
+    </div>
+    <div class="meetings" id="results" data-meeting-target="results">
+    </div>
+    <template data-meeting-target="loading">
+        <div class="loading">
+            Loading
+        </div>
+    </template>
+    <template data-meeting-target="none">
+        <div class="none-found">
+            No Meetings Found! Try changing the day or time.
+        </div>
+    </template>
+    <template data-meeting-target="online">
+        <div class="online">
+            Online Meetings!
+        </div>
+    </template>
+</div>
+{% endblock %}

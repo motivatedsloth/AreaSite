@@ -1,0 +1,30 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}User Manager{% endblock %}
+
+{% block body %}
+<div class="box" data-controller="search" data-search-url-value="{{ path('app_user_admin_search', {'q': 'terms'}) }}">
+    <h1>User Search</h1>
+
+    <input type="text" name="search" data-search-target="query" data-action="keyup->search#search">
+    <div class="results" data-search-target="results">
+    </div>
+    <template data-search-target="template">
+        <div class="user"
+            data-controller="user" 
+            data-user-editing-class="editing"
+            data-user-locked-class="locked"
+            data-user-verified-class="verified">
+            <div class="user-status" tabindex=0>
+                <span class="user-email" data-user-target="user" data-action="click->user#email"></span>
+                <span class="password-icon material-symbols-outlined" title="click to change password" data-action="click->user#editpass">key</span>
+                <span class="locked-icon material-symbols-outlined filled" title="Account is locked, click to unlock" data-action="click->user#lock">lock</span>
+                <span class="unlocked-icon material-symbols-outlined" title="Account is unlocked, click to lock" data-action="click->user#lock">lock_open</span>
+                <span class="verified-icon material-symbols-outlined" title="This email address has not been verified, click to resend verification email." data-action="click->user#verify">done</span>
+            </div>
+            <div class="editor" data-user-target="editor">
+            </div>
+        </div>
+    </template>
+</div>
+{% endblock %}

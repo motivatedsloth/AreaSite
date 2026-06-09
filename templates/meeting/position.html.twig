@@ -1,0 +1,131 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Area 75 Meetings{% endblock %}
+
+{% block body %}
+<script>
+    (g=>{var h,a,k,p="The Google Maps JavaScript API",c="google",l="importLibrary",q="__ib__",m=document,b=window;b=b[c]||(b[c]={});var d=b.maps||(b.maps={}),r=new Set,e=new URLSearchParams,u=()=>h||(h=new Promise(async(f,n)=>{await (a=m.createElement("script"));e.set("libraries",[...r]+"");for(k in g)e.set(k.replace(/[A-Z]/g,t=>"_"+t[0].toLowerCase()),g[k]);e.set("callback",c+".maps."+q);a.src=`https://maps.${c}apis.com/maps/api/js?`+e;d[q]=f;a.onerror=()=>h=n(Error(p+" could not load."));a.nonce=m.querySelector("script[nonce]")?.nonce||"";m.head.append(a)}));d[l]?console.warn(p+" only loads once. Ignoring:",g):d[l]=(f,...n)=>r.add(f)&&u().then(()=>d[l](f,...n))})({
+        key: "{{ goog_api_key }}",
+        v: "weekly",
+    });
+    // Initialize and add the map
+    let map;
+    let zoom = 10;
+    let timer;
+    let mark_timer;
+    let markers = new Map();
+    let up;
+
+    async function initMap() {
+        const position = { lat: {{ latitude }}, lng: {{ longitude }} };
+        // Request needed libraries.
+        //@ts-ignore
+        const { Map } = await google.maps.importLibrary("maps");
+
+        map = new Map(document.getElementById("map"), {
+            zoom: zoom,
+            center: position,
+            mapId: "DEMO_MAP_ID",
+        });
+
+        map.addListener('bounds_changed', ()=>loadBounds())
+
+    }
+
+    document.addEventListener("DOMContentLoaded", (ev)=>initMap());
+
+    function loadBounds(){
+        let bounds = map.getBounds();
+        let ne = bounds.getNorthEast();
+        let sw = bounds.getSouthWest();
+        let ev = new Event('change');
+        document.getElementById('meetings-north').value = ne.lat();
+        document.getElementById('meetings-east').value = ne.lng();
+        document.getElementById('meetings-south').value = sw.lat();
+        document.getElementById('meetings-west').value = sw.lng();
+        clearTimeout(timer);
+        timer = setTimeout(()=>document.getElementById('meetingParams').dispatchEvent(ev), 2000);
+    }
+
+    async function setMarker(position, name, elem){
+        const { AdvancedMarkerElement } = await google.maps.importLibrary("marker");
+        const marker = new AdvancedMarkerElement({
+            map: map,
+            position: position,
+            title: name,
+        });
+        markers.set(elem, marker);
+        marker.addEventListener('mouseenter', (ev)=>{
+            clearTimeout(mark_timer);
+            mark_timer = setTimeout(()=>{
+                elem.classList.add("highlight");
+                pinUp(marker);
+            }, 250);
+        });
+        marker.addEventListener('mouseleave', (ev)=>{
+            clearTimeout(mark_timer);
+            elem.classList.remove("highlight");
+            pinDown(marker, elem.classList.contains('selected') ? "green" : "red");
+        });
+        marker.addEventListener('click', (ev)=>{
+            elem.scrollIntoView({"block": "start", "container": "nearest", "behavior": "smooth"});
+        });
+    }
+
+    async function pinUp(marker){
+        const { PinElement } = await google.maps.importLibrary("marker");
+        const pe = new PinElement({scale: 1.5, background: "blue", borderColor: "blue"});
+        marker.content = pe.element;
+        marker.zIndex = 100;
+    }
+
+    async function pinDown(marker, color="red"){
+        const { PinElement } = await google.maps.importLibrary("marker");
+        const pe = new PinElement({scale: 1, background: color, borderColor: null});
+        marker.content = pe.element;
+        marker.zIndex = 1;
+    }
+</script>
+<div data-controller="meeting" data-meeting-url-value="{{ path('constellation_meeting_fetch') }}" data-meeting-admin-value="{{ is_granted('ROLE_ADMIN') ? 1 : 0 }}">
+    <div class="box">
+        <h1>Meetings Near You</h1>
+        <div id="meeting_controls">
+            {{ form_start(search) }}
+            {{ form_row(search.search) }}
+            {{ form_end(search) }}
+            Showing Meetings for <span class="dow" data-meeting-target="dow">{{ date | date("l") }}</span> 
+            <form id="meetingParams" data-action="change->meeting#bounds">
+                <input type="date" data-meeting-target="fetchdate" data-action="change->meeting#meetings" id="fetchdate" name="fetchdate" value="{{ date | date('Y-m-d') }}">
+                <input type="time" data-meeting-target="starttime" data-action="change->meeting#start" name="time" value="{{ time | date('H:00') }}" step="3600">
+                <input type="hidden" name="north" id="meetings-north" data-meeting-target="north">
+                <input type="hidden" name="south" id="meetings-south" data-meeting-target="south">
+                <input type="hidden" name="east" id="meetings-east" data-meeting-target="east">
+                <input type="hidden" name="west" id="meetings-west" data-meeting-target="west">
+            </form>
+        </div>
+    </div>
+    <div class="box" id="map"></div>
+    <div id="meeting_filter" data-controller="expand" data-meeting-target="filters" data-expand-expand-class="expanded" class="">
+        <button class="controller" data-action="expand#toggle"></button>
+        <div id="meeting_types">
+            <h2>Choose meeting types to show</h2>
+        <input type="checkbox" data-action="change->meeting#filter" id="meeting_type_virtual" name="meeting-type-virtual" value="virtual"><label for="meeting_type_virtual">Online</label>
+        {% for key, value in alltypes %}
+        <input type="checkbox" data-action="change->meeting#filter" id="meeting_type_{{ key }}" name="meeting-type-{{ key }}" value={{ key }}><label for="meeting_type_{{ key }}">{{ value }}</label>
+        {% endfor %}
+        </div>
+    </div>
+    <div class="meetings" id="results" data-meeting-target="results">
+    </div>
+    <template data-meeting-target="loading">
+        <div class="loading">
+            Loading
+        </div>
+    </template>
+    <template data-meeting-target="none">
+        <div class="none-found">
+            No Meetings Found!
+        </div>
+    </template>
+</div>
+{% endblock %}

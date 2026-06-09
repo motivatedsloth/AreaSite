@@ -1,0 +1,34 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Intergroup{% endblock %}
+
+{% block body %}
+    <h1>Intergroup</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ intergroup.id }}</td>
+            </tr>
+            <tr>
+                <th>Name</th>
+                <td>{{ intergroup.name }}</td>
+            </tr>
+            <tr>
+                <th>Notes</th>
+                <td>{{ intergroup.notes }}</td>
+            </tr>
+            <tr>
+                <th>Url</th>
+                <td>{{ intergroup.url }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_intergroup_index') }}">back to list</a>
+
+    <a href="{{ path('app_intergroup_edit', {'id': intergroup.id}) }}">edit</a>
+
+    {{ include('intergroup/_delete_form.html.twig') }}
+{% endblock %}

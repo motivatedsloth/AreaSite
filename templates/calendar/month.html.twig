@@ -1,0 +1,27 @@
+{% import 'calendar/macros.html.twig' as helpers %}
+{% set today = date() %}
+{% set events = events_between(start, end) %}
+<div class="d-none d-md-flex row text-center bg-warning-subtle g-0">
+    <div class="col">Sun</div>
+    <div class="col">Mon</div>
+    <div class="col">Tue</div>
+    <div class="col">Wed</div>
+    <div class="col">Thu</div>
+    <div class="col">Fri</div>
+    <div class="col">Sat</div>
+</div>
+{% for w in range(0, 5) %}
+{% if start < end %}
+<div class="row calendar-week g-0">
+    {% for n in range(0, 6) %}
+    {% set ev = helpers.day_events(start, events) %}
+    <div class="{{ ev ? "": "d-none d-md-block " }}col-sm calendar-day border border-secondary h-100" >
+        <div class="calendar-date text-end {{start|date("Yn") == year~month? start|date("Y-m-d") == today|date("Y-m-d") ? 'bg-danger-subtle' : 'bg-primary-subtle' : 'bg-light-subtle' }}" data-action="click->event#create"  data-event-newurl-param="{{ path('app_event_new', {'newdate': start|date("Y-m-d")}) }}"><span class="d-md-none">{{ start|date("D M ") }}</span>{{ start|date('j') }}</div>
+        <div class="date-events">{{ ev }}</div>
+    </div>
+    {% set start = start|date_modify("+1 day") %}
+    {% endfor %}
+</div>
+{% endif %}
+{% endfor %}
+

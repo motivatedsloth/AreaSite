@@ -1,0 +1,17 @@
+{% import 'calendar/macros.html.twig' as helpers %}
+{% set start = date('today') %}
+{% set end = date()|date_modify("+30 day") %}
+{% set events = events_between(start, end) %}
+
+{% if events|length > 0 %}
+    <h3>Upcoming Events</h3>
+    {% for d in range(0, 30) %}
+    {% set ev = helpers.day_events(start, events) %}
+    <div class="{{ ev ? "": "d-none " }}border border-secondary" >
+        <div class="calendar-date text-end bg-danger-subtle"><span class="">{{ start|date("D M j") }}</span></div>
+        <div class="date-events">{{ ev }}</div>
+    </div>
+    {% set start = start|date_modify("+1 day") %}
+    {% endfor %}
+    {% include 'event/modal.html.twig' %}
+{% endif %}

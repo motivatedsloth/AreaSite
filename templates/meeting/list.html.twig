@@ -1,0 +1,15 @@
+{% if is_granted('ROLE_ADMIN') %}
+<input type="checkbox" data-action="change->meeting#selectAll" id="select-all" style="display: inline-block"><label for="select-all"> Select All</label>
+<div id="select-actions">
+    <h2>With Selected</h2>
+    <label>District Number <input data-meeting-target="district" type="text" width="5"></label>
+    <button data-action="click->meeting#district" data-url="{{ path('constellation_copy_district', {'meeting': -1, 'district': -2}) }}">Add to District</button>
+</div>
+{% endif %}
+{% for meeting in meetings %}
+        {% include('meeting/info.html.twig') %}
+{% else %}
+<div class="box none-found">
+    No Meetings Found! To expand your search, move or zoom the map, or try a different date or time.
+</div>
+{% endfor %}

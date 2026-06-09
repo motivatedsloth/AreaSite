@@ -1,0 +1,22 @@
+{% set days = [ "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday" ] %}
+{% set ret %}
+{% for idx, day in days %}
+    {% set content = "" %}
+    {% for meeting in meetings | sort((a, b) => a.start <=> b.start) %}
+        {% set cur = "" %}
+        {% if idx in meeting.day %}
+            {% set cur %}
+            {% include('meeting/info.html.twig') %}
+            {% endset %}
+        {% endif %}
+        {% if cur != "" %}
+        {% set content = content | raw ~ cur | raw %}
+        {% endif %}
+    {% endfor %}
+    {% if content != "" %}
+    <h2>{{ day }}</h2>
+    {{ content | raw }}
+    {% endif %}
+{% endfor %}
+{% endset %}
+{{ ret | raw }}

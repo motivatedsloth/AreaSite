@@ -1,0 +1,57 @@
+<!-- begin navbar -->
+<nav id="navbar-primary" role="navigation" data-controller="expand" data-expand-expand-outlet="#user-account" data-expand-expand-class="expanded">
+    <button type="button" class="navbar-toggle" data-action="expand#toggle">
+        <svg xmlns="http://www.w3.org/2000/svg" height="40" viewBox="0 96 960 960" width="40"><path d="M120 816v-60h720v60H120Zm0-210v-60h720v60H120Zm0-210v-60h720v60H120Z"/></svg>
+        <span class="sr-only">Toggle navigation</span>
+    </button>
+    <ul class="navbar">
+        <li>
+            <a href="https://www.area75.org/">Home</a>
+        </li>
+        <li>
+            <a href="{{ path('constellation_meeting_start') }}">Meetings</a>
+        </li>
+        <li>
+            <a href="{{ path('app_location_search') }}">Search Meeting Locations</a>
+        </li>
+        {% if is_granted('ROLE_ADMIN') %}
+        <li>
+            <a href="{{ path('app_location_unused') }}">Check Unused Locations</a>
+        </li>
+        {% endif %}
+        {#
+        <li>
+            <a href="{{ path('constellation_calendar_calendar_view') }}">Events</a>
+        </li>
+        <li>
+            <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">About<span class="caret"></span></a>
+            <ul  class="dropdown-menu">
+                <li class="menu"><a href="{{ path('constellation_page_pageview', {'slug': 'whatisaa'}) }}">What is AA?</a></li>
+                <li class="menu"><a href="{{ path('constellation_page_pageview', {'slug': 'preamble'}) }}">The Preamble</a></li>
+                <li class="menu"><a href="{{ path('constellation_page_pageview', {'slug': '12steps'}) }}">The 12 Steps</a></li>
+                <li class="menu"><a href="{{ path('constellation_page_pageview', {'slug': '12traditions'}) }}">The 12 Traditions</a></li>
+                <li class="menu"><a href="{{ path('constellation_page_pageview', {'slug': 'aaresources'}) }}">AA Resources</a></li>
+                <li class="menu"><a href="{{ path('constellation_page_pageview', {'slug': 'messagetoteens'}) }}">Message To Teens</a></li>
+                <li class="menu"><a href="{{ path('constellation_page_pageview', {'slug': 'structure'}) }}">The Structure of AA</a></li>
+            </ul>
+        </li>
+        <li>
+            <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Area Business<span class="caret"></span></a>
+            <ul  class="dropdown-menu">
+                <li class="menu"><a href="{{ path('constellation_area_business') }}">Business Meetings</a></li>
+                <li class="menu"><a href="{{ path('constellation_page_pageview', {'slug': 'districtmeetings'}) }}">District Meetings</a></li>
+                <li class="menu"><u>Committees</u></li>
+                <li class="menu"><a href="{{ path('constellation_page_pageview', {'slug': 'archives'}) }}">Archives</a></li>
+                <li class="menu"><a href="{{ path('constellation_page_pageview', {'slug': 'corrections'}) }}">Corrections</a></li>
+                <li class="menu"><a href="{{ path('constellation_page_pageview', {'slug': 'cpc'}) }}">CPC</a></li>
+                <li class="menu"><a href="{{ path('constellation_page_pageview', {'slug': 'grapevine'}) }}">Grapevine</a></li>
+                <li class="menu"><a href="{{ path('constellation_page_pageview', {'slug': 'literature'}) }}">Literature</a></li>
+                <li class="menu"><a href="{{ path('constellation_page_pageview', {'slug': 'publicinformation'}) }}">Public Information</a></li>
+                <li class="menu"><a href="{{ path('constellation_page_pageview', {'slug': 'specialneeds'}) }}">Accessibilities</a></li>
+                <li class="menu"><a href="{{ path('constellation_page_pageview', {'slug': 'treatment'}) }}">Treatment</a></li>
+            </ul>
+        </li>
+        #}
+    </ul>
+</nav>
+<!-- end navbar -->

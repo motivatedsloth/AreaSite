@@ -1,0 +1,12 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Add a meeting{% endblock %}
+
+{% block body %}
+
+<div class="adding">
+    <h1>Adding a new meeting</h1>
+
+    {% include("meeting/meetingform.html.twig")%}
+</div>
+{% endblock %}

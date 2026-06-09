@@ -1,0 +1,461 @@
+body {
+    font-family: "Open Sans","Helvetica Neue",Helvetica,Arial,sans-serif;
+    background: url('img/steps_slogans.jpg') no-repeat center center fixed;
+    background-color: lightgray;
+    background-size: cover;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    text-transform: uppercase;
+    font-family: "Josefin Slab","Helvetica Neue",Helvetica,Arial,sans-serif;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+p {
+    /** font-size: 1.25em; */
+    line-height: 1.6;
+    color: #000;
+}
+
+hr {
+    max-width: 400px;
+    border-color: #999999;
+}
+
+
+/** elements **/
+header, main, footer{
+    max-width: 800px;
+    min-height: 55px;
+    margin: 4px auto;
+    position: relative;
+}
+
+
+main{
+    background: rgb(245, 222, 179);
+    padding: 15px;
+}
+
+label{
+    display: inline-block;
+    max-width: 100%;
+    margin-bottom: 5px;
+    font-weight: 700;
+}
+
+input{
+    display: block;
+    font-size: 14px;
+    line-height: 1.42857143;
+    color: #555;
+    padding: 6px 12px;
+    background-color: #fff;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-shadow: inset 0 1px 1px rgba(0,0,0,.075);
+    box-sizing: border-box;
+    transition: border-color .15s ease-in-out,box-shadow .15s ease-in-out;
+}
+
+input:focus,
+button:focus
+{
+    outline: 1px solid rgb(144 206 237);
+}
+
+input:focus
+{
+    box-shadow: 0 0 4px 2px rgb(144 206 237);
+}
+
+input[type='email'],
+input[type='text'],
+input[type='password'],
+textarea
+{
+    width: 100%;
+}
+
+
+/** end elements **/
+/** header **/
+header{
+    display: grid;
+    grid-template-columns: 50px auto 50px;
+}
+
+header a, header a:visited{
+    color: #fff;
+    text-decoration: none;
+}
+
+.brand{
+    margin-bottom: 4px;
+    margin-top: 4px;
+    text-align: center;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+}
+
+/** hidden on mobile elements **/
+.tagline{
+    color: #fff;
+    display: none;
+    margin-top: 4px;
+    text-align: center;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+}
+
+@media screen and (min-width:768px) {
+    .tagline{
+        display: block;
+    }
+}
+
+/** end header **/
+
+/** navigation **/
+.navbar{
+    box-sizing: border-box;
+    list-style: none;
+    overflow: hidden;
+    padding: 0;
+    position: absolute;
+    top: 58px;
+    transition: width 0.5s, padding 0.5s;
+    width: 0;
+    z-index: 1000;
+}
+
+.navbar li{
+    margin: 10px 0;
+}
+
+.navbar li a{
+    color: #000;
+}
+
+.expanded .navbar{
+    border: 1px solid black;
+    padding: 0 10px;
+    width: 300px;
+}
+
+.navbar-toggle{
+    padding: 0 2px;
+}
+
+#navbar-primary .navbar, #user-account .navbar{
+    background-color: white;
+}
+
+#navbar-primary .navbar{
+    left: 0px;
+}
+
+#user-account .navbar{
+    right: 0px;
+    text-align: right;
+}
+
+/** end navigation **/
+
+/** user profile **/
+
+.user{
+    border: 1px solid black;
+    box-shadow: 1px 1px 1px grey;
+    margin: 5px 10px;
+}
+
+.user-status{
+    display: grid;
+    grid-template-columns: 1fr 25px 25px 25px;
+    grid-template-areas: "user pass lock verify";
+    padding: 5px 20px;
+}
+
+.user-status:hover, .user-status:focus{
+    background: lightgrey;
+}
+
+.unlocked-icon{
+    background: green;
+}
+
+.locked-icon, 
+.verified-icon{
+    background: red;
+}
+
+
+.user-email{
+    grid-area: user;
+}
+
+span.password{
+    grid-area: pass;
+}
+
+span.locked, span.unlocked{
+    grid-area: lock;
+}
+
+span.verified{
+    grid-area: verify;
+}
+
+.user .editor, 
+.user .locked-icon, 
+.verified .verified-icon, 
+.locked .unlocked-icon
+{
+    display: none;
+}
+
+.user.editing .editor, 
+.user.locked .locked-icon 
+{
+    display: initial;
+}
+
+/** end user profile **/
+
+/** meetings **/
+#meeting_controls input{
+    display: inline-block;
+}
+
+#meeting_controls .dow{
+    font-weight: 900;
+}
+
+#map{
+    height: 400px;
+}
+
+.meeting-list #select-actions{
+    display: none;
+}
+
+.meeting-list:has(.meeting.selected) #select-actions{
+    display: block;
+}
+
+.meeting{
+    display: grid;
+    grid-template-columns: 1fr 60px;
+    grid-template-rows: auto;
+}
+
+.meeting.selected
+{
+    border: 4px solid blue;
+    box-shadow: 3px 3px 5px rgb(40, 40, 40, 0.3);
+}
+
+.highlight
+{
+    box-shadow: 3px 3px 5px rgb(40, 40, 40, 0.3);
+}
+
+.meeting .meeting-name{
+    grid-column-start: 1;
+    grid-column-end: 3;
+}
+
+.meeting .meeting-name input{
+    display: inline-block;
+}
+
+.meeting .meeting-time{
+    grid-column-start: 1;
+    grid-column-end: 2;
+}
+
+.meeting .meeting-types{
+    grid-column-start: 1;
+    grid-column-end: 2;
+}
+
+.meeting-types .meeting-type{
+    display: inline-block;
+    width: 32px; height: 32px;
+}
+.meeting-types .meeting-type.small{
+    width: 16px; height: 16px;
+}
+
+.meeting .meeting-options{
+    grid-column-start: 1;
+    grid-column-end: 2;
+}
+
+.meeting .meeting-location{
+    grid-column-start: 2;
+    grid-column-end: 3;
+    grid-row-start: 2;
+    grid-row-end: 5;
+}
+
+form > div
+{
+    margin-bottom: 10px;
+}
+
+#meeting_filter{
+    background-color: white;
+    box-sizing: border-box;
+    border: 1px solid white;
+    margin-bottom: 5px;
+    min-height: 40px;
+
+}
+
+#meeting_filter .controller{
+    background-color: white;
+    border: 1px solid gray;
+    border-radius: 4px;
+    padding: 8px 12px;
+    text-align: right;
+}
+
+#meeting_filter .controller::after{
+    content: "Show Filters";
+}
+
+#meeting_filter.filtered .controller::after{
+    content: "Show Filters";
+}
+
+#meeting_filter.expanded .controller::after{
+    content: "Hide Filters";
+}
+
+#meeting_filter #meeting_types{
+    display: none;
+    margin-top: 40px;
+    position: relative;
+    z-index: 100;
+}
+
+#meeting_filter.expanded #meeting_types{
+    display: block;
+}
+
+#results{
+    min-height: 300px;
+    max-height: 700px;
+    overflow: auto;
+}
+
+#results .meeting.past{
+    background-color: lightgray;
+}
+
+#results .meeting.out-of-bounds{
+    display: none;
+}
+
+#results.filtered .meeting{
+    display: none;
+}
+
+#results.filtered :not(.out-of-bounds, :not(.meeting.matching)){
+    display: grid;
+}
+
+#meeting_day input,
+#meeting_types input,
+#meeting_districts input,
+#meeting_location_types input,
+#disband input
+
+{
+    display: none;
+}
+
+#meeting_day label,
+#meeting_types label,
+#meeting_districts label,
+#meeting_location_types label,
+#disband label
+{
+    margin-right: 7px;
+}
+
+#meeting_day input[type="checkbox"] + label,
+#meeting_types input[type="checkbox"] + label,
+#meeting_districts input[type="checkbox"] + label,
+#meeting_location_types input[type="checkbox"] + label,
+#disband input[type="checkbox"] + label
+{
+  background-color: linen; 
+  border: solid 1px black;
+  padding-left: 7px; padding-right: 7px;
+}
+
+#meeting_day input[type="checkbox"]:checked + label,
+#meeting_types input[type="checkbox"]:checked + label,
+#meeting_districts input[type="checkbox"]:checked + label,
+#meeting_location_types input[type="checkbox"]:checked + label,
+#disband input[type="checkbox"]:checked + label
+{
+  background-color: lightblue; 
+}
+
+div input[type="submit"]
+{
+    display: inline-block;
+    margin-right: 7px;
+}
+
+.adding #disband
+{
+    display: none;
+}
+
+/** end meetings **/
+
+/** widgets **/
+
+.sr-only{
+    position:absolute;
+    left:-10000px;
+    top:auto;
+    width:1px;
+    height:1px;
+    overflow:hidden;
+}
+
+.box{
+    background: hsla(0,0%,100%,.9);
+    margin: 10px 0;
+    padding: 8px;
+    position: relative;
+}
+
+
+.material-symbols-outlined {
+    font-variation-settings:
+    'FILL' 0,
+    'wght' 400,
+    'GRAD' 0,
+    'opsz' 20
+}
+
+.material-symbols-outlined.filled {
+    font-variation-settings:
+    'FILL' 1,
+    'wght' 400,
+    'GRAD' 0,
+    'opsz' 20
+}
+
+/** end widgets **/

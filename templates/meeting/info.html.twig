@@ -1,0 +1,32 @@
+<div class="box meeting{{ meeting.types | meeting_type_classes }}{% if meeting.conferenceUrl or meeting.conferencePhone %} meeting-type-virtual{% endif %}"data-meeting-id="{{ meeting.id }}" data-meeting-target="meeting" data-latitude="{{ meeting.location.latitude }}" data-longitude="{{ meeting.location.longitude }}" data-hour="{{ meeting.start | date("G") }}">
+    <h2 class="meeting-name">{% if is_granted('ROLE_ADMIN') and not noselect is defined %}<input type='checkbox' data-action="change->meeting#selectSibs"> {% endif %} <a href="{{ path('constellation_meeting_view', {'id': meeting.id }) }}">{{ meeting.name }}</a>{% if is_granted('ROLE_ADMIN') %} - <a href="{{ path('constellation_meeting_edit', {'id': meeting.id}) }}">Edit</a>{% endif %}</h2>
+    <div class="meeting-time">{{ meeting | meeting_days }} {{ meeting.start | date("h:i a") }}{% if meeting.stop %} - {{ meeting.stop | date('h:i a') }}{% endif %}</div>
+    <div class="meeting-types">
+            {% for type in meeting.types %}
+            <div class="meeting-type">
+            {% include('meeting/types.html.twig') %}
+            </div>
+            {% endfor %}
+    </div>
+    <div class="meeting-options">
+    {% if meeting.virtualOnly %}
+        Online Only
+    {% else %}
+        {% if meeting.conferenceUrl or meeting.conferencePhone %}
+        Hybrid - In Person and Online
+        {% else %}
+        In Person Only
+        {% endif %}
+        <p>{{ meeting.location.name }}<br>{{ meeting.location.address }}</p>
+        {% if meeting.districts | length > 0 %}
+        {% set comma = "" %}
+        <p>District{{ meeting.districts | length > 1 ? "s" : ""}}: {% for district in meeting.districts %}{{ comma }}{{ district.districtNumber }}{% set comma = ", " %}{% endfor %}</p>
+        {% endif %}
+    {% endif %}
+    </div>
+    <div class="meeting-location">
+        {% if meeting.location.locality == 0 %}
+        {{ include('location/directions.html.twig',{'uri': meeting.location.mapsUri}) }}
+        {% endif %}
+    </div>
+</div>

@@ -1,0 +1,16 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Edit a meeting{% endblock %}
+
+{% block body %}
+
+<div class="editing">
+    <h1>Editing meeting</h1>
+
+    <p>Current location:<br>
+        {{ meeting.location.name }} {{ meeting.location.address }} - <a href="{{ path("constellation_meeting_change_location", {'id': meeting.id}) }}">Move</a><br>
+    </p>
+
+    {% include("meeting/meetingform.html.twig")%}
+</div>
+{% endblock %}

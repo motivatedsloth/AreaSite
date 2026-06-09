@@ -1,0 +1,18 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Update your email address{% endblock %}
+
+{% block body %}
+    {% for flash_msg in app.flashes('profile_update') %}
+        <div class="box" role="alert">{{ flash_msg }}</div>
+    {% endfor %}
+    <div class="box">
+        <h1>Update your email address</h1>
+        <div class="box">Note: when changing your email address you will get an email message with a link to verify your email address. Once verified you will need to log in with your new email address.<div>
+
+        {{ form_start(emailForm) }}
+            {{ form_row(emailForm.email) }}
+            <button type="submit" class="btn">Submit</button>
+        {{ form_end(emailForm) }}
+    </div>
+{% endblock %}

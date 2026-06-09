@@ -1,0 +1,60 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ meeting.name }}{% endblock %}
+
+{% block body %}
+    <div class="box">
+        <h1>Change Meeting Location</h1>
+        <h1>{{ meeting.name }} - <a href="{{ path('constellation_meeting_edit', {'id': meeting.id}) }}">Edit</a></h1>
+        <h2>{{ meeting | meeting_days }} {{ meeting.start | date("g:i a") }}{% if meeting.stop %} - {{ meeting.stop | date('g:i a') }}{% endif %}</h2>
+        <ul class="meeting-types">
+            {% for type in meeting.types %}
+            <li><div class="meeting-type small">{{ include('meeting/types.html.twig') }}</div> {{ type | meeting_type }}</li>
+            {% endfor %}
+        </ul>
+        <p>Current location:<br>
+            {{ meeting.location.name }} {{ meeting.location.address }}<br>
+        </p>
+        <p>
+            <h1>Search for a location</h1>
+            {{ form_start(form) }}
+            {{ form_row(form.location, {'attr': {'data-autoselect-url-value': path('constellation_meeting_move', {'id': meeting.id, 'location': -1})}}) }}
+            {{ form_end(form) }}
+        </p>
+        {% if meeting.virtualOnly %}
+        <p>This is a virtual only meeting. Meetings that are not in person usually have a locality listed as a location. This could be a neighborhood, city or village. They often do not have a specific address. For example: Madison, WI. If the location isn't in the database <a href="{{ path('app_location_import') }}" target="_blank">click here</a> to add add it. This will open in a new tab.</p>
+        {% endif %}
+
+    </div>
+    {% if meeting.description %}
+    <div class="box">
+        {{ meeting.description | raw }}
+    </div>
+    {% endif %}
+    {% if not meeting.virtualOnly %}
+    {% set location = meeting.location %}
+    <div class="box">
+        <h1>Location</h1>
+        <h2>{{ location.name }}</h2>
+        <p><a href="{{ location.mapsUri }}" target="_blank">{{ location.address }}</a></p>
+    </div>
+    {% endif %}
+    {% if meeting.conferenceUrl %}
+    <div class="box">
+        <h1>Join Online</h1>
+        <a href="{{ meeting.conferenceUrl}}">{{ meeting.conferenceUrl }}</a>
+        {% if meeting.conferenceUrlNotes %}
+        <p>{{ meeting.conferenceUrlNotes }}</p>
+        {% endif %}
+    </div>
+    {% endif %}
+    {% if meeting.conferencePhone %}
+    <div class="box">
+        <h1>Join By Phone</h1>
+        <a href="tel:{{ meeting.conferencePhone}}">{{ meeting.conferencePhone }}</a>
+        {% if meeting.conferencePhoneNotes %}
+        <p>{{ meeting.conferencePhoneNotes }}</p>
+        {% endif %}
+    </div>
+    {% endif %}
+{% endblock %}

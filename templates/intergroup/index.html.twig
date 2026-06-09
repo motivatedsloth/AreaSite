@@ -1,0 +1,39 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Intergroup index{% endblock %}
+
+{% block body %}
+    <h1>Intergroup index</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Name</th>
+                <th>Notes</th>
+                <th>Url</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for intergroup in intergroups %}
+            <tr>
+                <td>{{ intergroup.id }}</td>
+                <td>{{ intergroup.name }}</td>
+                <td>{{ intergroup.notes }}</td>
+                <td>{{ intergroup.url }}</td>
+                <td>
+                    <a href="{{ path('app_intergroup_show', {'id': intergroup.id}) }}">show</a>
+                    <a href="{{ path('app_intergroup_edit', {'id': intergroup.id}) }}">edit</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="5">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_intergroup_new') }}">Create new</a>
+{% endblock %}

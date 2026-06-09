@@ -1,0 +1,13 @@
+services:
+    Google\Client:
+        class: Google\Client
+        calls:
+            # Authentication with "API key"
+            - [setDeveloperKey, ['%env(GOOG_API_KEY)%']]
+            # Authentication with "OAuth 2.0" using Client ID & Secret
+            - [setClientId, ['%env(GOOG_ID)%']]
+            - [setClientSecret, ['%env(GOOG_SECRET)%']]
+            - [addScope, ['https://www.googleapis.com/auth/userinfo.profile']]
+            - [addScope, ['email']]
+            # Authentication with "OAuth 2.0" or "Service account" using JSON
+            #- [setAuthConfig, ['%env(resolve:GOOGLE_AUTH_CONFIG)%']]

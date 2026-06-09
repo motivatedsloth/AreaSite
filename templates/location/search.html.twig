@@ -1,0 +1,16 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Find A Location{% endblock %}
+
+{% block body %}
+
+<div class="location-search">
+    <h1>Search for a location</h1>
+    {{ form_start(form) }}
+    {{ form_row(form.location, {'attr': {'data-autoselect-url-value': path('app_location_view', {'id': -1})}}) }}
+    {{ form_end(form) }}
+</div>
+{% if is_granted("ROLE_ADMIN") %}
+<div style="margin-top: 100px;"><a href="{{ path('app_location_import') }}">Import a new address</a></div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ municipality }} || Events Calendar{% endblock %}
+
+
+{% block body %}
+{%- set month = date()|date("m")-%}
+{%- set year = date()|date("Y")-%}
+{%- set first = first|date("Y")-%}
+<h1><span>Events Calendar</span></h1>
+<div id="calendar" class="container" data-controller="calendar event" data-calendar-url-value="{{ path('app_calendar_month', {'year': '0000', 'month': '99'}) }}">
+    <div id="calendar-control" class="row text-center">
+        <div class="d-none d-md-block col"><span title="Previous Month" data-action="click->calendar#increment" data-calendar-target="previous" data-calendar-increment-param="-1" class="action-link"><<</span></div>
+        <div class="col-sm-3 text-right">
+            <select id="month-select" class="form-select form-select-lg" aria-label="Select month" data-calendar-target="month" data-action="calendar#loadCal">
+                {% for m in range(1, 12) %}
+                <option value="{{ m }}"{{ m == month?" selected":"" }}>{{ date([year, m, 1]|join("-"))|date("F") }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-sm-2 text-left">
+            <select id="year-select" class="form-select form-select-lg" aria-label="Select year" data-calendar-target="year" data-action="calendar#loadCal">
+                {% for y in range(first, year) %}
+                <option value="{{ y }}"{{ y == year?" selected":"" }}>{{ y }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="d-none d-md-block col"><span title="Next Month" data-action="click->calendar#increment" data-calendar-target="next" data-calendar-increment-param="1" class="action-link">>></span></div>
+    </div>
+    <div id="calendar-display" class="container" data-calendar-target="display">
+        {{ current_month|raw }}
+    </div>
+    {% include 'event/modal.html.twig' %}
+</div>
+{% endblock %}

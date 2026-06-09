@@ -1,0 +1,14 @@
+{% macro day_events(dt, evs) %}
+{# this starting timestamp #}
+{% set s = dt.timestamp %}
+{# this ending timestamp #}
+{% set e = s + (60*60*24) %}
+{% for ev in evs %}
+{% if ev.start.timestamp < e and ev.end.timestamp > s %}
+<div class="lh-1 calendar-event event-type-{{ ev.type }} action-link" data-action="click->event#show" data-event-show-param="{{ path('app_event_show', {'id': ev.id}) }}" data-event-name-param="{{ ev|event_name }}" data-event-time-param="{{ ev|event_datetime }}" data-bs-toggle="modal" data-bs-target="#eventModal">
+    <div class="event-time small">{{ ev|event_datetime(dt) }}</div>
+    <div class="event-name small">{{ ev|event_name }}</div>
+</div>
+{% endif %}
+{% endfor %}
+{% endmacro %}

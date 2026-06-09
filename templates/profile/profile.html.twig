@@ -1,0 +1,17 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Update your profile{% endblock %}
+
+{% block body %}
+    {% for flash_msg in app.flashes('profile_update') %}
+        <div class="box" role="alert">{{ flash_msg }}</div>
+    {% endfor %}
+    <div class="box">
+        <h1>Update your profile</h1>
+
+        {{ form_start(profileForm) }}
+            {{ form_row(profileForm.full_name) }}
+            <button type="submit" class="btn">Submit</button>
+        {{ form_end(profileForm) }}
+    </div>
+{% endblock %}

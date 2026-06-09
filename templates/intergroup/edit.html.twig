@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Edit Intergroup{% endblock %}
+
+{% block body %}
+    <h1>Edit Intergroup</h1>
+
+    {{ include('intergroup/_form.html.twig', {'button_label': 'Update'}) }}
+
+    <a href="{{ path('app_intergroup_index') }}">back to list</a>
+
+    {{ include('intergroup/_delete_form.html.twig') }}
+{% endblock %}

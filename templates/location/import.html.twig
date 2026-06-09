@@ -1,0 +1,85 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Find A Location{% endblock %}
+
+{% block body %}
+
+<script>
+    (g=>{var h,a,k,p="The Google Maps JavaScript API",c="google",l="importLibrary",q="__ib__",m=document,b=window;b=b[c]||(b[c]={});var d=b.maps||(b.maps={}),r=new Set,e=new URLSearchParams,u=()=>h||(h=new Promise(async(f,n)=>{await (a=m.createElement("script"));e.set("libraries",[...r]+"");for(k in g)e.set(k.replace(/[A-Z]/g,t=>"_"+t[0].toLowerCase()),g[k]);e.set("callback",c+".maps."+q);a.src=`https://maps.${c}apis.com/maps/api/js?`+e;d[q]=f;a.onerror=()=>h=n(Error(p+" could not load."));a.nonce=m.querySelector("script[nonce]")?.nonce||"";m.head.append(a)}));d[l]?console.warn(p+" only loads once. Ignoring:",g):d[l]=(f,...n)=>r.add(f)&&u().then(()=>d[l](f,...n))})({
+        key: "{{ goog_api_key }}",
+        v: "weekly",
+    });
+    let resultsContainerElement;
+    let inputElement;
+    let newestRequestId = 0;
+
+    // Create an initial request body.
+    const request = {
+        input: '',
+    };
+
+    document.addEventListener('DOMContentLoaded', ()=>{
+        inputElement = document.querySelector('.search'); 
+        resultsContainerElement = document.querySelector('.places');
+        inputElement.addEventListener('input', makeAutocompleteRequest);
+    });
+
+    async function makeAutocompleteRequest(inputEvent) {
+        // To avoid race conditions, store the request ID and compare after the request.
+        const requestId = ++newestRequestId;
+        const { AutocompleteSuggestion } = (await google.maps.importLibrary('places'));
+        if (!inputEvent.target?.value) {
+            resultsContainerElement.replaceChildren();
+            return;
+        }
+        // Add the latest char sequence to the request.
+        request.input = inputEvent.target.value;
+        console.log(request);
+        // Fetch autocomplete suggestions and show them in a list.
+        const { suggestions } = await AutocompleteSuggestion.fetchAutocompleteSuggestions(request);
+        // If the request has been superseded by a newer request, do not render the output.
+        if (requestId !== newestRequestId)
+            return;
+        // Clear the list first.
+        resultsContainerElement.replaceChildren();
+        for (const suggestion of suggestions) {
+            const placePrediction = suggestion.placePrediction;
+            if (!placePrediction) {
+                continue;
+            }
+            // Create a link for the place, add an event handler to fetch the place.
+            // We are using a button element to take advantage of its a11y capabilities.
+            const placeButton = document.createElement('button');
+            placeButton.addEventListener('click', () => {
+                onPlaceSelected(placePrediction.toPlace());
+            });
+            placeButton.textContent = placePrediction.text.toString();
+            placeButton.classList.add('place-button');
+            // Create a new list item element.
+            const li = document.createElement('li');
+            li.appendChild(placeButton);
+            resultsContainerElement.appendChild(li);
+        }
+    }
+    // Event handler for clicking on a suggested place.
+    async function onPlaceSelected(place) {
+        await place.fetchFields({
+            fields: ['id', 'displayName', 'formattedAddress', 'location'],
+        });
+        window.location.href= '{{ path('app_location_import') }}?placeid=' + place.id;
+    }
+</script>
+<div
+                class="controls"
+                slot="control-inline-start-block-start"
+            >
+                <input
+                    type="text"
+                    class="search"
+                    placeholder="Search for a place..."
+                    autocomplete="off"
+                /><!-- Turn off the input's own autocomplete (not supported by all browsers).-->
+                <div class="token-status"></div>
+                <ol class="places"></ol>
+            </div>
+{% endblock %}

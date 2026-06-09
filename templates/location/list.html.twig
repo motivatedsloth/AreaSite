@@ -1,0 +1,19 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Unused Locations{% endblock %}
+
+{% block body %}
+
+<div class="locations-list">
+    <h1>Unused Locations</h1>
+{% if is_granted("ROLE_ADMIN") %}
+{% for location in locations %}
+<p>
+    <a href="{{ path('app_location_view', {'id': location.id}) }}">{{ location.name }}<br>
+    {{ location.address }}</a>
+</p>
+{% else %}
+<h2>Nothing to display</h2>
+{% endfor %}
+{% endif %}
+{% endblock %}

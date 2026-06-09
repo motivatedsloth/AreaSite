@@ -1,0 +1,19 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Meetings In District {{ district.id }}{% endblock %}
+
+{% block body %}
+    <h1>Meetings In District {{ district.id }}</h1>
+    <div data-controller="meeting">
+        {% set ct %}
+        {% set noselect = true %}
+        {% set meetings = district.meetings %}
+        {% include('meeting/byday.html.twig') %}
+        {% endset %}
+        {% if ct | trim | length > 0 %}
+        <div data-meeting-target="results" class="meeting-list">
+            {% endif %}
+        {{ ct | raw }}
+        </div>
+    </div>
+{% endblock %}

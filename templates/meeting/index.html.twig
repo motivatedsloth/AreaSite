@@ -1,0 +1,12 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Area 75 Meetings{% endblock %}
+
+{% block body %}
+<div>You will be redirected shortly, if prompted please share your location.</div>
+    <script type="text/javascript">
+        navigator.geolocation.getCurrentPosition((position)=>{
+            window.location.href="{{ path('constellation_meeting_position') }}?longitude=" + position.coords.longitude + "&latitude=" + position.coords.latitude;
+        },()=>window.location.href="{{ path('constellation_meeting_position') }}", {timeout: 5000, maximumAge: 1000 * 60 * 30});
+    </script>
+{% endblock %}

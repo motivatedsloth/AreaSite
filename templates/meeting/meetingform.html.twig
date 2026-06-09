@@ -1,0 +1,22 @@
+
+    {{ form_start(form) }}
+    {{ form_row(form.name, {'required': true}) }}
+    {{ form_row(form.description, {'required': false}) }}
+    {{ form_row(form.group_number, {'required': false}) }}
+    {{ form_row(form.day, {'required': true}) }}
+    {{ form_row(form.start, {'label': 'Start Time', 'required': true}) }}
+    <div id="disband">
+        {{ form_widget(form.disbanded) }}
+        {{ form_label(form.disbanded) }}
+    </div>
+    {{ form_row(form.types, {'required': true}) }}
+    {{ form_row(form.districts, {'required': false}) }}
+    {{ form_row(form.virtual_only) }}
+    {{ form_row(form.conference_url) }}
+    {{ form_row(form.conference_url_notes) }}
+    {{ form_row(form.conference_phone) }}
+    {{ form_row(form.conference_phone_notes) }}
+    <div>
+        <input type="submit" name="submit" value="Done">
+    </div>
+    {{ form_end(form) }}
